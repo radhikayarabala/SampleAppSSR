@@ -1,0 +1,17 @@
+﻿@page "/counter"
+@attribute [StreamRendering]
+<h3>Counter @count</h3>
+
+@code {
+    private int count { get; set; } = 10;
+
+    protected override async Task OnInitializedAsync()
+    {
+        for (int i=10;i>0;i--)
+        {
+           await Task.Delay(1000);
+            count--;
+            StateHasChanged();
+        }
+    }
+}
